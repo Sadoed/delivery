@@ -1,0 +1,34 @@
+package microarch.delivery.adapters.in.http;
+
+import lombok.RequiredArgsConstructor;
+import microarch.delivery.adapters.in.http.api.CompleteOrderApi;
+import microarch.delivery.core.application.commands.CompleteOrderCommand;
+import microarch.delivery.core.application.commands.CompleteOrderCommandHandler;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+/**
+ * HTTP-адаптер для завершения доставки заказа.
+ */
+@RestController
+@RequiredArgsConstructor
+public class CompleteOrderController implements CompleteOrderApi {
+
+    private final CompleteOrderCommandHandler completeOrderCommandHandler;
+
+    @Override
+    public ResponseEntity<Void> completeOrder(UUID courierId, UUID orderId) {
+        var commandResult = CompleteOrderCommand.create(courierId, orderId);
+        if (commandResult.isFailure())
+            return ResponseEntity.badRequest().build();
+
+        var handleResult = completeOrderCommandHandler.handle(commandResult.getValue());
+        if (handleResult.isFailure())
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+
+        return ResponseEntity.ok().build();
+    }
+}

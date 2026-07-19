@@ -30,9 +30,11 @@ public final class Location extends ValueObject<Location> {
     @Getter(AccessLevel.PUBLIC)
     private static final int MAX = 10;
 
+    @Getter(AccessLevel.PUBLIC)
     @Column(name = "x")
     private final int x;
 
+    @Getter(AccessLevel.PUBLIC)
     @Column(name = "y")
     private final int y;
 
