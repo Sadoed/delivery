@@ -1,7 +1,7 @@
 package microarch.delivery.adapters.out.postgres;
 
 import microarch.delivery.core.domain.model.courier.Courier;
-import microarch.delivery.core.ports.out.CourierRepository;
+import microarch.delivery.core.ports.CourierRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

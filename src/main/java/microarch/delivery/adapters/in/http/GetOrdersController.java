@@ -24,13 +24,11 @@ public class GetOrdersController implements GetOrdersApi {
         if (result.isFailure())
             return ResponseEntity.internalServerError().build();
 
-        var orders = result.getValue().stream()
-                .map(dto -> {
-                    var loc = new microarch.delivery.adapters.in.http.model.Location(dto.location().getX(),
-                            dto.location().getY());
-                    return new Order(dto.id(), loc);
-                })
-                .toList();
+        var orders = result.getValue().stream().map(dto -> {
+            var loc = new microarch.delivery.adapters.in.http.model.Location(dto.location().getX(),
+                    dto.location().getY());
+            return new Order(dto.id(), loc);
+        }).toList();
         return ResponseEntity.ok(orders);
     }
 }

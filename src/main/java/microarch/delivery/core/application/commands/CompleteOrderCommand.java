@@ -27,8 +27,7 @@ public final class CompleteOrderCommand {
      * @return {@code Result.success} с командой, либо {@code Result.failure} если параметр невалиден
      */
     public static Result<CompleteOrderCommand, Error> create(UUID courierId, UUID orderId) {
-        Error err = Guard.combine(
-                Guard.againstNullOrEmpty(courierId, "courierId"),
+        Error err = Guard.combine(Guard.againstNullOrEmpty(courierId, "courierId"),
                 Guard.againstNullOrEmpty(orderId, "orderId"));
         if (err != null)
             return Result.failure(err);

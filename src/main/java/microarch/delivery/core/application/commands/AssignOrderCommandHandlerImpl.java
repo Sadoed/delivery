@@ -1,12 +1,15 @@
 package microarch.delivery.core.application.commands;
 
+import libs.ddd.DomainEventPublisher;
 import libs.errs.Error;
 import libs.errs.UnitResult;
 import microarch.delivery.core.domain.services.DispatchOrderService;
-import microarch.delivery.core.ports.out.CourierRepository;
-import microarch.delivery.core.ports.out.OrderRepository;
+import microarch.delivery.core.ports.CourierRepository;
+import microarch.delivery.core.ports.OrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  * Обработчик команды назначения заказа.
@@ -22,12 +25,14 @@ public class AssignOrderCommandHandlerImpl implements AssignOrderCommandHandler 
     private final OrderRepository orderRepository;
     private final CourierRepository courierRepository;
     private final DispatchOrderService dispatchOrderService;
+    private final DomainEventPublisher domainEventPublisher;
 
     public AssignOrderCommandHandlerImpl(OrderRepository orderRepository, CourierRepository courierRepository,
-            DispatchOrderService dispatchOrderService) {
+                                         DispatchOrderService dispatchOrderService, DomainEventPublisher domainEventPublisher) {
         this.orderRepository = orderRepository;
         this.courierRepository = courierRepository;
         this.dispatchOrderService = dispatchOrderService;
+        this.domainEventPublisher = domainEventPublisher;
     }
 
     @Transactional
@@ -47,6 +52,7 @@ public class AssignOrderCommandHandlerImpl implements AssignOrderCommandHandler 
         var courier = dispatchResult.getValue();
         orderRepository.update(order);
         courierRepository.update(courier);
+        domainEventPublisher.publish(List.of(order));
         return UnitResult.success();
     }
 }

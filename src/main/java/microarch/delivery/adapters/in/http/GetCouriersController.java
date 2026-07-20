@@ -24,13 +24,11 @@ public class GetCouriersController implements GetCouriersApi {
         if (result.isFailure())
             return ResponseEntity.internalServerError().build();
 
-        var couriers = result.getValue().stream()
-                .map(dto -> {
-                    var loc = new microarch.delivery.adapters.in.http.model.Location(dto.location().getX(),
-                            dto.location().getY());
-                    return new Courier(dto.id(), dto.name(), loc);
-                })
-                .toList();
+        var couriers = result.getValue().stream().map(dto -> {
+            var loc = new microarch.delivery.adapters.in.http.model.Location(dto.location().getX(),
+                    dto.location().getY());
+            return new Courier(dto.id(), dto.name(), loc);
+        }).toList();
         return ResponseEntity.ok(couriers);
     }
 }
