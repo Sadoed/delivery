@@ -21,7 +21,8 @@ public class CreateOrderController implements CreateOrderApi {
 
     @Override
     public ResponseEntity<CreateOrderResponse> createOrder(NewOrder newOrder) {
-        var commandResult = CreateOrderCommand.create(newOrder.getId(), newOrder.getVolume());
+        var commandResult = CreateOrderCommand.create(newOrder.getId(), newOrder.getVolume(),
+                newOrder.getAddress().getStreet());
         if (commandResult.isFailure())
             return ResponseEntity.badRequest().build();
 
