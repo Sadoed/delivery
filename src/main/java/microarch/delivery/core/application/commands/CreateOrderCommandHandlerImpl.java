@@ -1,33 +1,30 @@
 package microarch.delivery.core.application.commands;
 
 import libs.errs.Error;
-import libs.errs.GeneralErrors;
 import libs.errs.UnitResult;
-import microarch.delivery.core.domain.model.kernel.Location;
 import microarch.delivery.core.domain.model.kernel.Volume;
 import microarch.delivery.core.domain.model.order.Order;
-import microarch.delivery.core.ports.out.OrderRepository;
+import microarch.delivery.core.ports.GeoClient;
+import microarch.delivery.core.ports.OrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Random;
 
 /**
  * Обработчик команды создания заказа.
  *
  * <p>
  * Если заказ с таким идентификатором уже существует — возвращает успех без повторного создания (идемпотентность).
- * Местоположение доставки назначается случайным образом в допустимом диапазоне координат.
+ * Местоположение доставки определяется через сервис Geo по улице из адреса заказа.
  */
 @Service
 public class CreateOrderCommandHandlerImpl implements CreateOrderCommandHandler {
 
-    private static final Random RANDOM = new Random();
-
     private final OrderRepository orderRepository;
+    private final GeoClient geoClient;
 
-    public CreateOrderCommandHandlerImpl(OrderRepository orderRepository) {
+    public CreateOrderCommandHandlerImpl(OrderRepository orderRepository, GeoClient geoClient) {
         this.orderRepository = orderRepository;
+        this.geoClient = geoClient;
     }
 
     @Transactional
@@ -40,21 +37,15 @@ public class CreateOrderCommandHandlerImpl implements CreateOrderCommandHandler 
         if (volumeResult.isFailure())
             return UnitResult.failure(volumeResult.getError());
 
-        var location = randomLocation();
-        if (location.isFailure())
-            return UnitResult.failure(location.getError());
+        var locationResult = geoClient.getLocation(command.getStreet());
+        if (locationResult.isFailure())
+            return UnitResult.failure(locationResult.getError());
 
-        var orderResult = Order.create(command.getOrderId(), location.getValue(), volumeResult.getValue());
+        var orderResult = Order.create(command.getOrderId(), locationResult.getValue(), volumeResult.getValue());
         if (orderResult.isFailure())
             return UnitResult.failure(orderResult.getError());
 
         orderRepository.save(orderResult.getValue());
         return UnitResult.success();
-    }
-
-    private libs.errs.Result<Location, Error> randomLocation() {
-        int x = Location.getMIN() + RANDOM.nextInt(Location.getMAX() - Location.getMIN() + 1);
-        int y = Location.getMIN() + RANDOM.nextInt(Location.getMAX() - Location.getMIN() + 1);
-        return Location.create(x, y);
     }
 }

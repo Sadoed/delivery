@@ -3,7 +3,7 @@ package microarch.delivery.core.application.queries;
 import libs.errs.Error;
 import libs.errs.Result;
 import microarch.delivery.core.application.queries.dto.CourierDto;
-import microarch.delivery.core.ports.out.CourierRepository;
+import microarch.delivery.core.ports.CourierRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,9 +25,7 @@ public class GetAllCouriersQueryHandlerImpl implements GetAllCouriersQueryHandle
     @Override
     public Result<List<CourierDto>, Error> handle() {
         var couriers = courierRepository.findAll();
-        var dtos = couriers.stream()
-                .map(c -> new CourierDto(c.getId(), c.getName(), c.getLocation()))
-                .toList();
+        var dtos = couriers.stream().map(c -> new CourierDto(c.getId(), c.getName(), c.getLocation())).toList();
         return Result.success(dtos);
     }
 }

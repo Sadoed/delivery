@@ -1,7 +1,7 @@
 package microarch.delivery.core.application.commands;
 
 import microarch.delivery.core.domain.model.courier.Courier;
-import microarch.delivery.core.ports.out.CourierRepository;
+import microarch.delivery.core.ports.CourierRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -11,9 +11,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
 import java.util.UUID;
 
+import static microarch.delivery.testfixtures.TestLocations.L_10_10;
 import static microarch.delivery.testfixtures.TestLocations.L_5_5;
 import static microarch.delivery.testfixtures.TestLocations.L_6_5;
-import static microarch.delivery.testfixtures.TestLocations.L_10_10;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;

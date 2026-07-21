@@ -1,4 +1,4 @@
-package microarch.delivery.core.ports.out;
+package microarch.delivery.core.ports;
 
 import microarch.delivery.core.domain.model.courier.Courier;
 
@@ -17,21 +17,25 @@ public interface CourierRepository {
     /**
      * Сохраняет нового курьера.
      *
-     * @param courier курьер для сохранения; не должен быть {@code null}
+     * @param courier
+     *            курьер для сохранения; не должен быть {@code null}
      */
     void save(Courier courier);
 
     /**
      * Обновляет существующего курьера.
      *
-     * @param courier курьер для обновления; не должен быть {@code null}
+     * @param courier
+     *            курьер для обновления; не должен быть {@code null}
      */
     void update(Courier courier);
 
     /**
      * Находит курьера по идентификатору.
      *
-     * @param id идентификатор курьера; не должен быть {@code null}
+     * @param id
+     *            идентификатор курьера; не должен быть {@code null}
+     *
      * @return {@code Optional} с курьером, либо пустой {@code Optional} если курьер не найден
      */
     Optional<Courier> findById(UUID id);
