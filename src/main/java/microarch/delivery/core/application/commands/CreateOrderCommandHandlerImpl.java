@@ -4,8 +4,8 @@ import libs.errs.Error;
 import libs.errs.UnitResult;
 import microarch.delivery.core.domain.model.kernel.Volume;
 import microarch.delivery.core.domain.model.order.Order;
-import microarch.delivery.core.ports.out.GeoClient;
-import microarch.delivery.core.ports.out.OrderRepository;
+import microarch.delivery.core.ports.GeoClient;
+import microarch.delivery.core.ports.OrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -25,11 +25,8 @@ public class GetNotCompletedOrdersQueryHandlerImpl implements GetNotCompletedOrd
     @Override
     public Result<List<OrderDto>, Error> handle() {
         var orders = em.createQuery("SELECT o FROM Order o WHERE o.status <> :status", Order.class)
-                .setParameter("status", OrderStatus.COMPLETED)
-                .getResultList();
-        var dtos = orders.stream()
-                .map(o -> new OrderDto(o.getId(), o.getLocation()))
-                .toList();
+                .setParameter("status", OrderStatus.COMPLETED).getResultList();
+        var dtos = orders.stream().map(o -> new OrderDto(o.getId(), o.getLocation())).toList();
         return Result.success(dtos);
     }
 }

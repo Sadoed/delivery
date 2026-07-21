@@ -33,8 +33,7 @@ public final class CreateOrderCommand {
      * @return {@code Result.success} с командой, либо {@code Result.failure} если параметр невалиден
      */
     public static Result<CreateOrderCommand, Error> create(UUID orderId, int volume, String street) {
-        var err = Guard.combine(
-                Guard.againstNullOrEmpty(orderId, "orderId"),
+        var err = Guard.combine(Guard.againstNullOrEmpty(orderId, "orderId"),
                 Guard.againstNullOrEmpty(street, "street"));
         if (err != null)
             return Result.failure(err);

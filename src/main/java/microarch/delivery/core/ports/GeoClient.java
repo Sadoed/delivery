@@ -1,4 +1,4 @@
-package microarch.delivery.core.ports.out;
+package microarch.delivery.core.ports;
 
 import libs.errs.Error;
 import libs.errs.Result;
@@ -15,7 +15,9 @@ public interface GeoClient {
     /**
      * Возвращает Location по названию улицы.
      *
-     * @param street улица; обязательна
+     * @param street
+     *            улица; обязательна
+     *
      * @return {@code Result.success} с Location, либо {@code Result.failure} при ошибке
      */
     Result<Location, Error> getLocation(String street);

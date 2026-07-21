@@ -1,4 +1,4 @@
-package microarch.delivery.core.ports.out;
+package microarch.delivery.core.ports;
 
 import microarch.delivery.core.domain.model.order.Order;
 
@@ -17,21 +17,25 @@ public interface OrderRepository {
     /**
      * Сохраняет новый заказ.
      *
-     * @param order заказ для сохранения; не должен быть {@code null}
+     * @param order
+     *            заказ для сохранения; не должен быть {@code null}
      */
     void save(Order order);
 
     /**
      * Обновляет существующий заказ.
      *
-     * @param order заказ для обновления; не должен быть {@code null}
+     * @param order
+     *            заказ для обновления; не должен быть {@code null}
      */
     void update(Order order);
 
     /**
      * Находит заказ по идентификатору.
      *
-     * @param id идентификатор заказа; не должен быть {@code null}
+     * @param id
+     *            идентификатор заказа; не должен быть {@code null}
+     *
      * @return {@code Optional} с заказом, либо пустой {@code Optional} если заказ не найден
      */
     Optional<Order> findById(UUID id);
