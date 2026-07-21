@@ -2,7 +2,7 @@ package microarch.delivery.adapters.out.postgres;
 
 import microarch.delivery.core.domain.model.order.Order;
 import microarch.delivery.core.domain.model.order.OrderStatus;
-import microarch.delivery.core.ports.out.OrderRepository;
+import microarch.delivery.core.ports.OrderRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

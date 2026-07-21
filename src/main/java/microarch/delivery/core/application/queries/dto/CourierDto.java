@@ -7,9 +7,12 @@ import java.util.UUID;
 /**
  * DTO курьера для отображения на карте.
  *
- * @param id       идентификатор курьера
- * @param name     имя курьера
- * @param location текущее местоположение
+ * @param id
+ *            идентификатор курьера
+ * @param name
+ *            имя курьера
+ * @param location
+ *            текущее местоположение
  */
 public record CourierDto(UUID id, String name, Location location) {
 }
