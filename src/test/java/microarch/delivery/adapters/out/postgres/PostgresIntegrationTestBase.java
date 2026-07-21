@@ -1,5 +1,7 @@
 package microarch.delivery.adapters.out.postgres;
 
+import microarch.delivery.core.ports.GeoClient;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -13,6 +15,8 @@ public abstract class PostgresIntegrationTestBase {
     @Container
     protected static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:15.3")
             .withDatabaseName("testdb").withUsername("test").withPassword("test");
+    @MockBean
+    protected GeoClient geoClient;
 
     @DynamicPropertySource
     static void configureDatasource(DynamicPropertyRegistry registry) {
