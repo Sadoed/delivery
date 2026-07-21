@@ -1,11 +1,12 @@
 package microarch.delivery.core.application.commands;
 
+import libs.ddd.DomainEventPublisher;
 import libs.errs.Result;
 import microarch.delivery.core.domain.model.courier.Courier;
 import microarch.delivery.core.domain.model.order.Order;
 import microarch.delivery.core.domain.services.DispatchOrderService;
-import microarch.delivery.core.ports.out.CourierRepository;
-import microarch.delivery.core.ports.out.OrderRepository;
+import microarch.delivery.core.ports.CourierRepository;
+import microarch.delivery.core.ports.OrderRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -37,6 +38,9 @@ class AssignOrderCommandHandlerTest {
 
     @Mock
     private DispatchOrderService dispatchOrderService;
+
+    @Mock
+    private DomainEventPublisher domainEventPublisher;
 
     @InjectMocks
     private AssignOrderCommandHandlerImpl handler;

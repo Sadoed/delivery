@@ -32,8 +32,7 @@ public final class MoveCourierCommand {
      * @return {@code Result.success} с командой, либо {@code Result.failure} если параметр невалиден
      */
     public static Result<MoveCourierCommand, Error> create(UUID courierId, Location location) {
-        Error err = Guard.combine(
-                Guard.againstNullOrEmpty(courierId, "courierId"),
+        Error err = Guard.combine(Guard.againstNullOrEmpty(courierId, "courierId"),
                 location == null ? GeneralErrors.valueIsRequired("location") : null);
         if (err != null)
             return Result.failure(err);

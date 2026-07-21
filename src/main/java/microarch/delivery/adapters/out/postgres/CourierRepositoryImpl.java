@@ -1,7 +1,7 @@
 package microarch.delivery.adapters.out.postgres;
 
 import microarch.delivery.core.domain.model.courier.Courier;
-import microarch.delivery.core.ports.out.CourierRepository;
+import microarch.delivery.core.ports.CourierRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

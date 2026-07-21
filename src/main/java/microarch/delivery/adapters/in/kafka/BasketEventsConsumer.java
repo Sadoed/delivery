@@ -26,8 +26,7 @@ public class BasketEventsConsumer {
         try {
             var event = BasketEventsProto.BasketConfirmedIntegrationEvent.parseFrom(message);
 
-            var commandResult = CreateOrderCommand.create(UUID.fromString(event.getBasketId()),
-                    event.getVolume(),
+            var commandResult = CreateOrderCommand.create(UUID.fromString(event.getBasketId()), event.getVolume(),
                     event.getAddress().getStreet());
             if (commandResult.isFailure()) {
                 throw new RuntimeException("Invalid command: " + commandResult.getError());
