@@ -1,7 +1,9 @@
 package microarch.delivery.core.domain.model.order.events;
 
 import libs.ddd.DomainEvent;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import microarch.delivery.core.domain.model.order.Order;
 
 import java.util.UUID;
@@ -12,6 +14,7 @@ import java.util.UUID;
  * <p>
  * Поднимается агрегатом {@link Order} при успешном переходе в статус {@code ASSIGNED}.
  */
+@NoArgsConstructor(force = true, access = AccessLevel.PROTECTED)
 @Getter
 public final class OrderAssignedDomainEvent extends DomainEvent {
 
